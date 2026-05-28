@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet ES - Athènes</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script defer src="script.js"></script>
+</head>
+
+<body>
+
+    <!-- Bouton menu -->
+    <div id="menuButton" onclick="openMenu()">
+        ☰
+    </div>
+
+    <!-- Menu latéral -->
+    <div id="sidebar">
+
+        <a href="#accueil">Accueil</a>
+
+        <a href="#latitude">
+            Énergies reçues selon la latitude
+        </a>
+
+        <a href="#climat">
+            Climat observé
+        </a>
+
+        <a href="#saisons">
+            Alternance des saisons
+        </a>
+
+        <a href="#puissance">
+            Puissance solaire selon l’heure
+        </a>
+
+        <a href="#sources">
+            Sources
+        </a>
+
+        <a href="#membres">
+            Membres du groupe
+        </a>
+
+    </div>
+
+    <!-- Contenu principal -->
+    <div id="main">
+
+        <!-- ACCUEIL -->
+        <!-- ACCUEIL -->
+<section id="accueil" class="hero">
+
+    <div class="stars"></div>
+    <div class="sun"></div>
+    <div class="earth"></div>
+
+    <div class="heroContent">
+
+        <h1>Le rayonnement solaire à Athènes</h1>
+
+        <div class="line"></div>
+
+        <h2>Projet d’Enseignement Scientifique</h2>
+
+        <p>
+            Le Soleil transmet à la Terre de l’énergie par rayonnement.
+            Cependant, selon l’endroit, le moment de l’année et l’heure,
+            l’énergie solaire reçue varie.
+        </p>
+
+        <br>
+
+        <p>À travers Athènes, nous étudierons :</p>
+
+        <ul>
+            <li>L'Énergie selon la latitude</li>
+            <li>Le Climat observé</li>
+            <li>Les Saisons</li>
+            <li>La Puissance solaire selon l’heure</li>
+        </ul>
+
+    </div>
+
+</section>
+
+        <!-- PARTIE LATITUDE -->
+        <section id="latitude" class="page">
+
+            <h2>
+                Les quantités d’énergies reçues en fonction de la latitude
+            </h2>
+
+            <p>
+                <img src="images/docs.jpg" alt="docs" class="img-petite">
+
+                <img src="images/texte.jpg" alt="texte" class="img-petite">
+            </p>
+
+        </section>
+
+        <!-- PARTIE CLIMAT -->
+        <section id="climat" class="page">
+
+            <h2>
+                Le climat observé à Athènes
+            </h2>
+
+            <p>
+                Le climat en Grèce, pays d’Europe du Sud et des Balkans, est méditerranéen. Les étés sont chauds et très secs et les hivers sont pluvieux et doux. Les mois les plus pluvieux sont décembre, janvier et février, particulièrement sur les îles Ioniennes. En été souffle un vent puissant (le meltemi) qui rafraîchit les soirées mais peut rendre la mer dangereuse. L’été en Grèce peut être brûlant, avec des températures qui montent parfois jusqu’à plus de 40°.
+            </p>
+
+            <p>
+                Grâce à son ensoleillement important,
+                Athènes reçoit une grande quantité
+                d’énergie solaire tout au long de l’année.
+            </p>
+
+            <img src="images/ensoleillement.png" alt="Ensoleillement d'Athènes">
+
+            <img src="images/temperatures.png" alt="Tempeeratures athenes">
+
+        </section>
+
+        <!-- PARTIE SAISONS -->
+        <section id="saisons" class="page">
+
+            <h2>
+                L’alternance des saisons
+            </h2>
+
+            <input type="range"
+                   min="1"
+                   max="4"
+                   value="1"
+                   id="seasonSlider"
+                   oninput="changeSeason()">
+
+            <div id="seasonText">
+
+                <h3>Curseur des saisons</h3>
+
+                <p>
+                    Déplacer le curseur pour observer les saisons à Athènes.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- PARTIE PUISSANCE -->
+        <section id="puissance" class="page">
+
+            <h2>
+                Variation de la puissance solaire selon l’heure
+            </h2>
+
+            <p>Pour comprendre pourquoi la puissance solaire reçue varie au fil des heures, il est intéressant de se pencher sur le cas de la ville d'Athènes. Ce n'est évidemment pas le Soleil qui bouge dans le ciel, mais notre planète qui effectue une rotation sur elle-même en 24 heures. Si l'on transpose l'exemple de Bordeaux tiré des documents à la situation en Grèce, le constat est similaire : la puissance solaire reçue par mètre carré augmente progressivement depuis l'aurore sur la mer Égée jusqu'à midi heure solaire, moment où le rayonnement est maximal, avant de décliner vers un coucher de soleil sur l'Acropole. La courbe des températures suit d'ailleurs cette dynamique avec un décalage naturel de quelques heures provoqué par l'inertie thermique des pierres et du sol qui emmagasinent la chaleur avant de la restituer.</p>
+
+            <p>Ce phénomène s'explique entièrement par ce que l'on appelle l'angle d'incidence des rayons solaires. Lorsque la Terre tourne, un point fixe à sa surface, comme la plaine d'Athènes, change de position par rapport au flux de lumière émis parallèlement par le Soleil. Au cours de l'après-midi, le Soleil semble descendre progressivement vers l'horizon pour un observateur au sol, ce qui modifie la géométrie des rayons. Plus le Soleil est bas, plus le rayonnement arrive de manière oblique et inclinée, alors qu'à l'inverse, à midi solaire, il culmine au zénith et les rayons frappent la ville de manière très verticale.</p>
+
+            <p>L'impact de cette inclinaison se démontre parfaitement d'un point de vue calculatoire car un faisceau de lumière possède une énergie initiale fixe.</p>
+
+            <p>Point 1 : À midi solaire à Athènes, les rayons frappent le sol de façon presque perpendiculaire, ce qui signifie que la surface touchée par le faisceau de lumière est la plus petite possible. L'énergie est alors extrêmement concentrée, ce qui propulse la puissance reçue par mètre carré à son maximum.</p>
+
+            <p>Point 2 : Le matin et le soir, les rayons deviennent très rasants, ce qui oblige le même faisceau de lumière initial à s'étaler sur une surface au sol beaucoup plus vaste. L'aire éclairée augmente et l'énergie se dilue.</p>
+
+            <p>Mathématiquement, la puissance reçue par mètre carré est égale à la puissance du faisceau divisée par la surface éclairée, prouvant que plus la zone d'étalement est grande, plus la puissance par mètre carré chute. Wikipedia et les manuels de physique modélisent cette variation diurne en montrant que la puissance reçue par unité de surface dépend du cosinus de l'angle d'incidence, noté angle alpha. À midi, l'angle avec la verticale est minimal et son cosinus est proche de 1, garantissant une puissance maximale, alors qu'au coucher du soleil, l'angle approche les 90 degrés, le cosinus s'effondre vers 0 et la puissance reçue devient nulle.</p>
+
+            <p>En conclusion, la variation de la chaleur au cours de la journée à Athènes n'est pas le résultat d'une fluctuation de l'activité du Soleil, mais bien une conséquence géométrique de la rotation terrestre qui incline et dilue l'énergie solaire du matin jusqu'au soir.</p>
+
+        </section>
+
+        <!-- SOURCES -->
+        <section id="sources" class="page">
+
+            <h2>
+                Sources
+            </h2>
+
+            <ul>
+
+                <li>
+                    Wikipédia
+                </li>
+
+                <li>
+                    https://www.athenes.fr/ (L'alternance des saisons)
+                </li>
+
+                <li>
+                    Documents de cours
+                </li>
+
+                <li>
+                    https://www.meteocity.com/grece/athenes-v264371/tourisme (Le climat observé à Athènes)
+                </li>
+
+            </ul>
+
+        </section>
+
+        <!-- MEMBRES -->
+        <section id="membres" class="page">
+
+            <h2>
+                Membres du groupe
+            </h2>
+
+            <ul>
+
+                <li>Louis HOURDEQUIN 1C</li>
+
+                <li>Corentin LALANDE 1C</li>
+
+                <li>Quentin TASSART 1C</li>
+
+                <li>Dune OLLIVIER 1C</li>
+
+            </ul>
+
+        </section>
+
+    </div>
+
+</body>
+</html>

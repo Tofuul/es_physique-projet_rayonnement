@@ -1,0 +1,679 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background-color: #f4f4f4;
+
+    color: #222;
+
+    scroll-behavior: smooth;
+}
+
+/* BOUTON MENU */
+
+#menuButton{
+
+    position: fixed;
+
+    top: 20px;
+
+    left: 20px;
+
+    font-size: 35px;
+
+    cursor: pointer;
+
+    z-index: 1000;
+
+    color: white;
+
+    background-color: #1d3557;
+
+    padding: 10px 15px;
+
+    border-radius: 10px;
+
+    transition: 0.3s;
+}
+
+#menuButton:hover{
+
+    background-color: #457b9d;
+}
+
+/* MENU LATÉRAL */
+
+#sidebar{
+
+    position: fixed;
+
+    left: -300px;
+
+    top: 0;
+
+    width: 260px;
+
+    height: 100%;
+
+    background-color: #1d3557;
+
+    padding-top: 80px;
+
+    transition: 0.4s;
+
+    z-index: 999;
+}
+
+#sidebar a{
+
+    display: block;
+
+    color: white;
+
+    text-decoration: none;
+
+    padding: 20px;
+
+    font-size: 18px;
+
+    transition: 0.3s;
+}
+
+#sidebar a:hover{
+
+    background-color: #457b9d;
+}
+
+/* CONTENU PRINCIPAL */
+
+#main{
+
+    width: 100%;
+}
+
+/* PAGES */
+
+.page{
+
+    min-height: 100vh;
+
+    padding: 120px 10%;
+
+}
+
+/* PAGE ACCUEIL */
+
+#accueil{
+
+    background: linear-gradient(to bottom right, #0f2027, #203a43, #2c5364);
+
+    color: white;
+
+    text-align: center;
+}
+
+#accueil h1{
+
+    font-size: 55px;
+
+    margin-bottom: 20px;
+}
+
+#accueil p{
+
+    font-size: 22px;
+
+    margin-bottom: 20px;
+}
+
+.imageAccueil{
+
+    width: 70%;
+
+    max-width: 700px;
+
+    border-radius: 20px;
+
+    margin: 30px 0;
+
+    box-shadow: 0px 5px 20px rgba(0,0,0,0.5);
+}
+
+.texteIntro{
+
+    max-width: 900px;
+
+    margin: auto;
+
+    line-height: 1.8;
+}
+
+#accueil ul{
+
+    margin-top: 30px;
+
+    list-style: none;
+}
+
+#accueil li{
+
+    margin: 15px 0;
+
+    font-size: 20px;
+}
+
+/* AUTRES PAGES */
+
+#latitude,
+#climat,
+#saisons,
+#puissance,
+#sources,
+#membres{
+
+    background-color: white;
+
+    margin: 30px;
+
+    border-radius: 20px;
+
+    box-shadow: 0px 5px 20px rgba(0,0,0,0.1);
+}
+
+h2{
+
+    font-size: 40px;
+
+    margin-bottom: 30px;
+
+    color: #1d3557;
+}
+
+p{
+
+    font-size: 20px;
+
+    line-height: 1.8;
+}
+
+/* SAISONS */
+
+#seasonSlider{
+    width: 100%;
+    margin-top: 40px;
+
+    height: 8px;
+    border-radius: 999px;
+
+    /* fond de base */
+    background: #e0e0e0;
+
+    outline: none;
+    appearance: none;
+
+    cursor: pointer;
+
+    /* IMPORTANT pour fluidité */
+    transition: background 0.2s ease;
+}
+
+/* ========================= */
+/* THUMB (bouton) */
+/* ========================= */
+
+#seasonSlider::-webkit-slider-thumb{
+    appearance: none;
+
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+
+    background: white;
+    border: 2px solid #4361ee;
+
+    box-shadow: 0 0 10px rgba(67, 97, 238, 0.5);
+
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#seasonSlider::-webkit-slider-thumb:hover{
+    transform: scale(1.2);
+    box-shadow: 0 0 18px rgba(67, 97, 238, 0.8);
+}
+
+/* Firefox */
+#seasonSlider::-moz-range-thumb{
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid #4361ee;
+    box-shadow: 0 0 10px rgba(67, 97, 238, 0.5);
+}
+
+/* ========================= */
+/* TRACK PROGRESS (effet intensité) */
+/* ========================= */
+
+#seasonSlider{
+    background: linear-gradient(
+        to right,
+        #4361ee 0%,
+        #4361ee 0%,
+        #e0e0e0 0%,
+        #e0e0e0 100%
+    );
+}
+
+/* SUPPRESSION style par défaut */
+#seasonSlider::-webkit-slider-thumb{
+    appearance: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+
+    background: white;
+    border: 3px solid #4361ee;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 15px rgba(67, 97, 238, 0.6);
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover sur la poignée */
+#seasonSlider::-webkit-slider-thumb:hover{
+    transform: scale(1.2);
+    box-shadow: 0 0 25px rgba(67, 97, 238, 0.9);
+}
+
+/* Firefox */
+#seasonSlider::-moz-range-thumb{
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid #4361ee;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(67, 97, 238, 0.6);
+}
+
+#seasonText{
+
+    margin-top: 40px;
+
+    background-color: #f1f1f1;
+
+    padding: 30px;
+
+    border-radius: 15px;
+}
+
+#seasonText h3{
+
+    font-size: 32px;
+
+    margin-bottom: 15px;
+
+    color: #e76f51;
+}
+
+/* LISTES */
+
+ul{
+
+    margin-left: 30px;
+
+    margin-top: 20px;
+}
+
+li{
+
+    margin: 10px 0;
+
+    font-size: 20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px){
+
+    #accueil h1{
+
+        font-size: 40px;
+    }
+
+    h2{
+
+        font-size: 30px;
+    }
+
+    p, li{
+
+        font-size: 18px;
+    }
+
+    .imageAccueil{
+
+        width: 95%;
+    }
+}
+
+/* ========================= */
+/* HERO FUTURISTE */
+/* ========================= */
+
+.hero{
+
+    position: relative;
+
+    min-height: 100vh;
+    height: auto;
+    padding-bottom: 80px;
+
+    overflow: hidden;
+
+    background:
+    radial-gradient(circle at top right,
+    rgba(255,140,0,0.4),
+    transparent 25%),
+
+    linear-gradient(
+    135deg,
+    #020024,
+    #090979,
+    #000428
+    );
+
+    color: white;
+}
+
+/* CONTENU */
+
+.heroContent{
+
+    position: relative;
+
+    z-index: 10;
+
+    width: 50%;
+
+    padding-top: 140px;
+
+    padding-left: 10%;
+}
+
+.hero h1{
+
+    font-size: 70px;
+
+    margin-bottom: 20px;
+
+    line-height: 1.1;
+}
+
+.hero h2{
+
+    color: #42c6ff;
+
+    margin-bottom: 30px;
+}
+
+.hero p{
+
+    font-size: 22px;
+
+    line-height: 1.8;
+}
+
+.hero ul{
+
+    margin-top: 30px;
+}
+
+.hero li{
+
+    margin: 15px 0;
+
+    font-size: 21px;
+}
+
+/* LIGNE BLEUE */
+
+.line{
+
+    width: 180px;
+
+    height: 4px;
+
+    background: #42c6ff;
+
+    margin-bottom: 30px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 0 20px #42c6ff;
+}
+
+/* ÉTOILES */
+
+.stars{
+
+    position: absolute;
+
+    width: 100%;
+
+    height: 100%;
+
+    background-image:
+    radial-gradient(white 1px, transparent 1px);
+
+    background-size: 50px 50px;
+
+    opacity: 0.4;
+
+    animation: moveStars 100s linear infinite;
+}
+
+@keyframes moveStars{
+
+    from{
+
+        transform: translateY(0px);
+    }
+
+    to{
+
+        transform: translateY(-2000px);
+    }
+}
+
+/* SOLEIL */
+
+.sun{
+
+    position: absolute;
+
+    top: 80px;
+
+    right: 120px;
+
+    width: 250px;
+
+    height: 250px;
+
+    border-radius: 50%;
+
+    background:
+    radial-gradient(circle,
+    #ffd000,
+    #ff8800,
+    #ff4500);
+
+    box-shadow:
+    0 0 60px #ff9900,
+    0 0 120px #ff6600,
+    0 0 200px #ff3300;
+
+    animation: pulseSun 4s infinite alternate;
+}
+
+/* ANIMATION SOLEIL */
+
+@keyframes pulseSun{
+
+    from{
+
+        transform: scale(1);
+    }
+
+    to{
+
+        transform: scale(1.08);
+    }
+}
+
+/* TERRE */
+
+.earth{
+
+    position: absolute;
+
+    top: 300px;
+
+    right: 450px;
+
+    width: 120px;
+
+    height: 120px;
+
+    border-radius: 50%;
+
+    background:
+    radial-gradient(circle at 30% 30%,
+    #5ddcff,
+    #1f7aff,
+    #001f5c);
+
+    box-shadow:
+    0 0 40px rgba(0,150,255,0.8);
+
+    animation: rotateEarth 20s linear infinite;
+}
+
+/* ROTATION TERRE */
+
+@keyframes rotateEarth{
+
+    from{
+
+        transform: rotate(0deg);
+    }
+
+    to{
+
+        transform: rotate(360deg);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px){
+
+    .heroContent{
+
+        width: 90%;
+    }
+
+    .hero h1{
+
+        font-size: 50px;
+    }
+
+    .sun{
+
+        width: 160px;
+        height: 160px;
+        right: 30px;
+    }
+
+    .earth{
+
+        right: 180px;
+    }
+}
+
+@media(max-width: 700px){
+
+    .hero h1{
+
+        font-size: 40px;
+    }
+
+    .hero p,
+    .hero li{
+
+        font-size: 18px;
+    }
+
+    .earth{
+
+        display: none;
+    }
+}
+
+.page{
+
+    opacity: 0;
+
+    transform: translateY(60px);
+
+    transition: all 0.8s ease-out;
+}
+
+.page.visible{
+
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+.heroContent{
+    animation: fadeHero 1.5s ease-out;
+}
+
+@keyframes fadeHero{
+    from{
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.img-petite{
+    width: 900px;
+    height: auto;
+
+    display: block;
+    margin: 20px auto;
+
+    border-radius: 15px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+
+    transition: transform 0.3s ease;
+}
+
+.img-petite:hover{
+    transform: scale(1.05);
+}
